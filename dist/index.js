@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ZenaApi = exports.ZenaWebhookTrigger = exports.ZenaTrigger = exports.Zena = void 0;
+exports.ZenaMcpApi = exports.ZenaMcpRead = exports.ZenaApi = exports.ZenaWebhookTrigger = exports.ZenaTrigger = exports.Zena = void 0;
 var Zena_node_1 = require("./nodes/Zena/Zena.node");
 Object.defineProperty(exports, "Zena", { enumerable: true, get: function () { return Zena_node_1.Zena; } });
 var ZenaTrigger_node_1 = require("./nodes/ZenaTrigger/ZenaTrigger.node");
@@ -9,3 +9,7 @@ var ZenaWebhookTrigger_node_1 = require("./nodes/ZenaWebhookTrigger/ZenaWebhookT
 Object.defineProperty(exports, "ZenaWebhookTrigger", { enumerable: true, get: function () { return ZenaWebhookTrigger_node_1.ZenaWebhookTrigger; } });
 var ZenaApi_credentials_1 = require("./credentials/ZenaApi.credentials");
 Object.defineProperty(exports, "ZenaApi", { enumerable: true, get: function () { return ZenaApi_credentials_1.ZenaApi; } });
+var ZenaMcpRead_node_1 = require("./nodes/ZenaMcpRead/ZenaMcpRead.node");
+Object.defineProperty(exports, "ZenaMcpRead", { enumerable: true, get: function () { return ZenaMcpRead_node_1.ZenaMcpRead; } });
+var ZenaMcpApi_credentials_1 = require("./credentials/ZenaMcpApi.credentials");
+Object.defineProperty(exports, "ZenaMcpApi", { enumerable: true, get: function () { return ZenaMcpApi_credentials_1.ZenaMcpApi; } });

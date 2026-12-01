@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-zena",
-  "version": "0.8.6",
+  "version": "0.9.0",
   "description": "Zena AI - Automate WhatsApp. Official n8n nodes for Zena WhatsApp AI CRM.",
   "keywords": [
     "n8n-community-node-package",
@@ -27,7 +27,8 @@
     "format": "prettier index.ts credentials nodes shared --write",
     "lint": "eslint index.ts credentials nodes shared --ext .ts",
     "pack:dry-run": "npm pack --dry-run",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "test": "npm run build && node --test tests/*.test.cjs"
   },
   "files": [
     "dist",
@@ -39,12 +40,14 @@
   "n8n": {
     "n8nNodesApiVersion": 1,
     "credentials": [
-      "dist/credentials/ZenaApi.credentials.js"
+      "dist/credentials/ZenaApi.credentials.js",
+      "dist/credentials/ZenaMcpApi.credentials.js"
     ],
     "nodes": [
       "dist/nodes/Zena/Zena.node.js",
       "dist/nodes/ZenaTrigger/ZenaTrigger.node.js",
-      "dist/nodes/ZenaWebhookTrigger/ZenaWebhookTrigger.node.js"
+      "dist/nodes/ZenaWebhookTrigger/ZenaWebhookTrigger.node.js",
+      "dist/nodes/ZenaMcpRead/ZenaMcpRead.node.js"
     ]
   },
   "devDependencies": {

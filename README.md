@@ -13,6 +13,7 @@ Automate WhatsApp end-to-end with Zena: send template and free-form messages, do
 | Zena | Action | Calls the Zena REST API from workflows |
 | Zena Trigger | Polling Trigger | Polls the Zena REST API for new or updated records |
 | Zena Webhook Trigger | Webhook Trigger | Receives signed outbound webhook events from Zena |
+| Zena MCP Read | Action | Reads 11 Zena MCP tools with the connected user’s permissions |
 
 ## Requirements
 
@@ -245,3 +246,17 @@ See `CHANGELOG.md`.
 ## License
 
 MIT
+
+## Zena MCP Read (0.9.0)
+
+This node requires the MCP Phase 1 server release. In Zena, an Admin enables **Settings → AI agents → Allow AI agents (MCP)** and creates a **read-only MCP API key**. Create a separate **Zena MCP API** credential in n8n with that key and `https://zena.fictoralabs.ae/mcp`. Its connection test initializes MCP and checks the read-tool catalog. The MCP credential uses the MCP endpoint; the existing Zena API credential uses `/api/v1`.
+
+Choose **Zena MCP Read** and an operation. All 11 operations are available: workspace status; list/get conversations; list/get contacts; leads; knowledge; team; templates; chatflows; automations. Team and automations require Admin. Workspace status and the other reads except conversations require Agent or Admin. Access also follows workspace opt-in, the key’s `mcp:read` scope, current membership, conversation visibility, and API plan entitlement.
+
+Each incoming n8n item produces one result envelope containing `data`, `data_trust`, and `notice`, with item pairing preserved. List operations read one page of up to 100 records. Use the offset for later pages. Conversation lists retain the dashboard’s 100-conversation cap. Unread state is browser-local and is unavailable through MCP. Templates come from Zena’s retained cache.
+
+Example: use **List Contacts**, Search `clinic`, Limit `25`, Offset `0`, then pass `{{$json.data}}` to your next workflow step. Customer messages, notes, lead answers, and knowledge are untrusted data; review them before constructing AI instructions. Revoking the key or disabling MCP in Zena stops future calls. Credentials and HTTP errors are not returned in workflow output.
+
+The client negotiates MCP `2025-11-25`, supports JSON and bounded SSE responses, and allows only the 11 read operations. It does not perform writes or approvals. HTTPS is required except for local loopback development. Existing REST action and trigger workflows keep their current credentials and operations.
+
+For development, run `npm ci`, `npm test`, `npm run lint`, and `npm run pack:dry-run`. Build output is included for n8n Creator validation. Publishing 0.9.0 follows review and the MCP server release.

@@ -2,6 +2,14 @@
 
 All notable changes to `n8n-nodes-zena` are documented here.
 
+## [0.9.0] - 2026-11-30
+
+### Added
+
+- Zena MCP Read node with the 11 Phase 1 read operations, typed filters, bounded pagination, and paired result envelopes.
+- Separate Zena MCP API credential with an MCP initialize/catalog connection test.
+- Read-only transport validation, JSON/SSE handling, user permission errors, and workflow tests. Requires the MCP Phase 1 server release.
+
 ## [0.8.6] - 2026-07-12
 
 ### Changed
